@@ -1,125 +1,97 @@
-<mxfile host="app.diagrams.net" modified="2026-12-16T13:45:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" agent="Antigravity">
   <diagram id="netbill-usecase" name="Use Case Diagram - NetBill">
-    <mxGraphModel dx="1220" dy="840" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="1546" dy="822" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-
-        <!-- System Boundary -->
-        <mxCell id="sys-boundary" value="Sistem Billing Warnet (NetBill)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=15;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;spacingTop=10;" vertex="1" parent="1">
-          <mxGeometry x="240" y="30" width="650" height="750" as="geometry" />
+        <mxCell id="sys-boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=15;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;spacingTop=10;" value="Sistem Billing Warnet (NetBill)" vertex="1">
+          <mxGeometry height="750" width="650" x="240" y="30" as="geometry" />
         </mxCell>
-
-        <!-- Actors -->
-        <mxCell id="actor-operator" value="Operator Warnet" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=12;fillColor=#E2E8F0;strokeColor=#1E293B;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="75" y="340" width="45" height="90" as="geometry" />
+        <mxCell id="actor-operator" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=12;fillColor=#E2E8F0;strokeColor=#1E293B;strokeWidth=1.5;" value="Operator Warnet" vertex="1">
+          <mxGeometry height="90" width="45" x="75" y="340" as="geometry" />
         </mxCell>
-
-        <mxCell id="actor-pelanggan" value="Pelanggan&#xa;(Umum / Member)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=12;fillColor=#E2E8F0;strokeColor=#1E293B;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="1020" y="280" width="45" height="90" as="geometry" />
+        <mxCell id="actor-pelanggan" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=12;fillColor=#E2E8F0;strokeColor=#1E293B;strokeWidth=1.5;" value="Pelanggan&#xa;(Umum / Member)" vertex="1">
+          <mxGeometry height="90" width="45" x="1020" y="280" as="geometry" />
         </mxCell>
-
-        <!-- Primary Use Cases (Left Column) -->
-        <mxCell id="uc-login" value="Login Operator" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="300" y="80" width="210" height="54" as="geometry" />
+        <mxCell id="uc-login" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" value="Login Operator" vertex="1">
+          <mxGeometry height="54" width="210" x="300" y="80" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-unit-pc" value="Kelola Data Unit PC" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="300" y="150" width="210" height="54" as="geometry" />
+        <mxCell id="uc-unit-pc" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" value="Kelola Data Unit PC" vertex="1">
+          <mxGeometry height="54" width="210" x="300" y="150" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-kelola-member" value="Cari &amp; Kelola Data Member" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="300" y="220" width="210" height="54" as="geometry" />
+        <mxCell id="uc-kelola-member" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" value="Cari &amp; Kelola Data Member" vertex="1">
+          <mxGeometry height="54" width="210" x="300" y="220" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-daftar-member" value="Daftar Member Baru&#xa;(Reguler / VIP)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="300" y="290" width="210" height="56" as="geometry" />
+        <mxCell id="uc-daftar-member" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" value="Daftar Member Baru&#xa;(Reguler / VIP)" vertex="1">
+          <mxGeometry height="56" width="210" x="300" y="290" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-topup" value="Top Up Saldo Member" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="300" y="365" width="210" height="54" as="geometry" />
+        <mxCell id="uc-topup" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" value="Top Up Saldo Member" vertex="1">
+          <mxGeometry height="54" width="210" x="300" y="365" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-mulai-sesi" value="Mulai Sesi Billing" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="445" width="210" height="56" as="geometry" />
+        <mxCell id="uc-mulai-sesi" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;fontStyle=1;" value="Mulai Sesi Billing" vertex="1">
+          <mxGeometry height="56" width="210" x="300" y="445" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-kontrol-sesi" value="Kontrol Sesi Aktif&#xa;(Countdown Timer)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="300" y="565" width="210" height="58" as="geometry" />
+        <mxCell id="uc-kontrol-sesi" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" value="Kontrol Sesi Aktif&#xa;(Countdown Timer)" vertex="1">
+          <mxGeometry height="58" width="210" x="300" y="565" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-riwayat" value="Lihat Riwayat Transaksi&#xa;&amp; Total Pendapatan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="300" y="680" width="210" height="58" as="geometry" />
+        <mxCell id="uc-riwayat" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;" value="Lihat Riwayat Transaksi&#xa;&amp; Total Pendapatan" vertex="1">
+          <mxGeometry height="58" width="210" x="300" y="680" as="geometry" />
         </mxCell>
-
-        <!-- Included & Extended Use Cases (Right Column) -->
-        <mxCell id="uc-pilih-paket" value="Pilih Unit PC &amp; Paket Sewa&#xa;(Per Jam / Pagi / Malam)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="630" y="455" width="225" height="56" as="geometry" />
+        <mxCell id="uc-pilih-paket" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;" value="Pilih Unit PC &amp; Paket Sewa&#xa;(Per Jam / Pagi / Malam)" vertex="1">
+          <mxGeometry height="56" width="225" x="630" y="455" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-potong-saldo" value="Potong Saldo &amp; Tambah Poin&#xa;(Khusus Member)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="630" y="530" width="225" height="56" as="geometry" />
+        <mxCell id="uc-potong-saldo" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;" value="Potong Saldo &amp; Tambah Poin&#xa;(Khusus Member)" vertex="1">
+          <mxGeometry height="56" width="225" x="630" y="530" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-tambah-waktu" value="Tambah Waktu Sesi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="630" y="610" width="225" height="52" as="geometry" />
+        <mxCell id="uc-tambah-waktu" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;" value="Tambah Waktu Sesi" vertex="1">
+          <mxGeometry height="52" width="225" x="630" y="610" as="geometry" />
         </mxCell>
-
-        <mxCell id="uc-akhiri-sesi" value="Akhiri Sesi &amp;&#xa;Simpan Transaksi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="630" y="685" width="225" height="56" as="geometry" />
+        <mxCell id="uc-akhiri-sesi" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;" value="Akhiri Sesi &amp;&#xa;Simpan Transaksi" vertex="1">
+          <mxGeometry height="56" width="225" x="630" y="685" as="geometry" />
         </mxCell>
-
-        <!-- Associations: Operator Warnet -->
-        <mxCell id="edge-op-login" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="actor-operator" target="uc-login">
+        <mxCell id="edge-op-login" edge="1" parent="1" source="actor-operator" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="uc-login">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-op-pc" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="actor-operator" target="uc-unit-pc">
+        <mxCell id="edge-op-pc" edge="1" parent="1" source="actor-operator" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="uc-unit-pc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-op-member" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="actor-operator" target="uc-kelola-member">
+        <mxCell id="edge-op-member" edge="1" parent="1" source="actor-operator" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="uc-kelola-member">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-op-daftar" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="actor-operator" target="uc-daftar-member">
+        <mxCell id="edge-op-daftar" edge="1" parent="1" source="actor-operator" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="uc-daftar-member">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-op-topup" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="actor-operator" target="uc-topup">
+        <mxCell id="edge-op-topup" edge="1" parent="1" source="actor-operator" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="uc-topup">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-op-mulai" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="actor-operator" target="uc-mulai-sesi">
+        <mxCell id="edge-op-mulai" edge="1" parent="1" source="actor-operator" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="uc-mulai-sesi">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-op-kontrol" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="actor-operator" target="uc-kontrol-sesi">
+        <mxCell id="edge-op-kontrol" edge="1" parent="1" source="actor-operator" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="uc-kontrol-sesi">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-op-riwayat" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="actor-operator" target="uc-riwayat">
+        <mxCell id="edge-op-riwayat" edge="1" parent="1" source="actor-operator" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="uc-riwayat">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <!-- Associations: Pelanggan -->
-        <mxCell id="edge-plg-daftar" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="uc-daftar-member" target="actor-pelanggan">
+        <mxCell id="edge-plg-daftar" edge="1" parent="1" source="uc-daftar-member" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="actor-pelanggan">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-plg-topup" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="uc-topup" target="actor-pelanggan">
+        <mxCell id="edge-plg-topup" edge="1" parent="1" source="uc-topup" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="actor-pelanggan">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-plg-mulai" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" edge="1" parent="1" source="uc-mulai-sesi" target="actor-pelanggan">
+        <mxCell id="edge-plg-mulai" edge="1" parent="1" source="uc-mulai-sesi" style="endArrow=none;html=1;strokeColor=#1E293B;strokeWidth=1.2;" target="actor-pelanggan">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <!-- Include & Extend Relationships -->
-        <mxCell id="inc-paket" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="uc-mulai-sesi" target="uc-pilih-paket">
+        <mxCell id="inc-paket" edge="1" parent="1" source="uc-mulai-sesi" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#F8FAFC;" target="uc-pilih-paket" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="ext-potong-saldo" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="uc-potong-saldo" target="uc-mulai-sesi">
+        <mxCell id="ext-potong-saldo" edge="1" parent="1" source="uc-potong-saldo" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#F8FAFC;" target="uc-mulai-sesi" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="ext-tambah-waktu" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="uc-tambah-waktu" target="uc-kontrol-sesi">
+        <mxCell id="ext-tambah-waktu" edge="1" parent="1" source="uc-tambah-waktu" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#F8FAFC;" target="uc-kontrol-sesi" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <mxCell id="ext-akhiri-sesi" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="uc-akhiri-sesi" target="uc-kontrol-sesi">
+        <mxCell id="ext-akhiri-sesi" edge="1" parent="1" source="uc-akhiri-sesi" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#334155;strokeWidth=1.2;fontSize=11;labelBackgroundColor=#F8FAFC;" target="uc-kontrol-sesi" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
