@@ -1,9 +1,5 @@
 package model;
 
-/**
- * Abstract class dasar untuk seluruh skema paket sewa PC (Per Jam, Paket Pagi, Paket Malam).
- * Tahap 1 Stub - Dikerjakan oleh: Anggota 1
- */
 public abstract class PaketSewa {
 
     protected String namaPaket;
@@ -40,18 +36,7 @@ public abstract class PaketSewa {
         this.durasiJam = durasiJam;
     }
 
-    /**
-     * Menghitung total biaya sewa berdasarkan jumlah jam atau tarif paket.
-     *
-     * @param jam jumlah jam sewa (digunakan pada sewa per jam)
-     * @return total biaya sebelum diskon
-     */
     public abstract double hitungBiaya(int jam);
 
-    /**
-     * Mengembalikan deskripsi singkat skema paket.
-     *
-     * @return deskripsi paket
-     */
     public abstract String getDeskripsi();
 }

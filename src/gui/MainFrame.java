@@ -29,7 +29,7 @@ public class MainFrame extends JFrame {
         tabbedPane = new JTabbedPane();
         // Placeholder tab sebelum panel masing-masing anggota diintegrasikan pada Tahap 3
         tabbedPane.addTab("Unit PC", createPlaceholderPanel("Panel Unit PC (Anggota 1)"));
-        tabbedPane.addTab("Membership", createPlaceholderPanel("Panel Member & Top Up (Anggota 2)"));
+        tabbedPane.addTab("Membership", new PanelMember());
         tabbedPane.addTab("Billing Aktif", createPlaceholderPanel("Panel Billing & Timer (Anggota 3)"));
         tabbedPane.addTab("Riwayat Transaksi", createPlaceholderPanel("Panel Riwayat (Anggota 3)"));
 
