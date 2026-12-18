@@ -27,11 +27,22 @@ public class MainFrame extends JFrame {
         setLayout(new BorderLayout());
 
         tabbedPane = new JTabbedPane();
-        // Placeholder tab sebelum panel masing-masing anggota diintegrasikan pada Tahap 3
+        PanelMember panelMember = new PanelMember();
+        PanelRiwayat panelRiwayat = new PanelRiwayat();
+        PanelBilling panelBilling = new PanelBilling(panelRiwayat);
+
         tabbedPane.addTab("Unit PC", createPlaceholderPanel("Panel Unit PC (Anggota 1)"));
-        tabbedPane.addTab("Membership", new PanelMember());
-        tabbedPane.addTab("Billing Aktif", createPlaceholderPanel("Panel Billing & Timer (Anggota 3)"));
-        tabbedPane.addTab("Riwayat Transaksi", createPlaceholderPanel("Panel Riwayat (Anggota 3)"));
+        tabbedPane.addTab("Membership", panelMember);
+        tabbedPane.addTab("Billing Aktif", panelBilling);
+        tabbedPane.addTab("Riwayat Transaksi", panelRiwayat);
+
+        tabbedPane.addChangeListener(e -> {
+            if (tabbedPane.getSelectedComponent() == panelMember) {
+                panelMember.muatData();
+            } else if (tabbedPane.getSelectedComponent() == panelRiwayat) {
+                panelRiwayat.muatData();
+            }
+        });
 
         add(tabbedPane, BorderLayout.CENTER);
         pack();

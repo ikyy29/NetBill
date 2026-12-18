@@ -20,8 +20,7 @@ public class PanelMember extends JPanel {
     private static final int MINIMAL_TOP_UP = 10000;
 
     private final MemberDao memberDao = new MemberDao();
-    private final NumberFormat rupiah =
-            NumberFormat.getCurrencyInstance(new Locale("id", "ID"));
+    private final NumberFormat rupiah = NumberFormat.getCurrencyInstance(new Locale("id", "ID"));
 
     private final JTextField txtNama = new JTextField(20);
     private final JTextField txtNoHp = new JTextField(20);
