@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Locale;
+
 public abstract class PaketSewa {
 
     protected String namaPaket;
@@ -39,4 +41,10 @@ public abstract class PaketSewa {
     public abstract double hitungBiaya(int jam);
 
     public abstract String getDeskripsi();
+
+    @Override
+    public String toString() {
+        return String.format(Locale.forLanguageTag("id-ID"),
+                "%s (%d jam - Rp%,.0f)", namaPaket, durasiJam, tarif);
+    }
 }

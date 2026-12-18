@@ -4,10 +4,9 @@ Folder ini menampung seluruh gambar diagram, screenshot aplikasi, serta dokumen 
 
 ## Struktur Folder
 
-- `diagrams/` — Tempat menyimpan foto/ekspor diagram (`.png`, `.jpg`, `.svg`) dan file sumber diagram (`.drawio`, `.puml`, dll.):
-  - `use-case-diagram.png` (Anggota 1 — Bab 2.1)
-  - `erd-warnet.png` (Anggota 2 — Bab 2.2)
-  - `class-diagram.png` (Anggota 3 — Bab 2.3)
+- `diagrams/` — Tempat menyimpan file sumber diagram dan hasil ekspor gambar (`.png`, `.jpg`, `.svg`):
+  - `Diagram-Netbill.drawio` — File gabungan berisi tab **Use Case Diagram**, **Class Diagram**, dan **ERD**
+  - Hasil ekspor gambar (opsional untuk laporan): `use-case-diagram.png` (Bab 2.1), `erd-warnet.png` (Bab 2.2), `class-diagram.png` (Bab 2.3)
 - `screenshots/` — Tempat menyimpan hasil screenshot GUI untuk Bab III dan presentasi:
   - `01-login-dialog.png` & `02-panel-unit-pc.png` (Anggota 1)
   - `03-panel-member.png` & `04-topup-saldo.png` (Anggota 2)
