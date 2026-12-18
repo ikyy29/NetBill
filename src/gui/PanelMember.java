@@ -14,21 +14,20 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import model.MemberReguler;
 
-
 public class PanelMember extends JPanel {
 
     private static final int MINIMAL_TOP_UP = 10000;
 
     private final MemberDao memberDao = new MemberDao();
-    private final NumberFormat rupiah = NumberFormat.getCurrencyInstance(new Locale("id", "ID"));
+    private final NumberFormat rupiah = NumberFormat.getCurrencyInstance(Locale.of("id", "ID"));
 
     private final JTextField txtNama = new JTextField(20);
     private final JTextField txtNoHp = new JTextField(20);
-    private final JComboBox<String> cmbJenis = new JComboBox<>(new String[]{"Reguler", "VIP"});
+    private final JComboBox<String> cmbJenis = new JComboBox<>(new String[] { "Reguler", "VIP" });
     private final JTextField txtCari = new JTextField(20);
 
     private final DefaultTableModel modelTabel = new DefaultTableModel(
-            new String[]{"ID", "Nama", "No. HP", "Jenis", "Saldo", "Poin"}, 0) {
+            new String[] { "ID", "Nama", "No. HP", "Jenis", "Saldo", "Poin" }, 0) {
         @Override
         public boolean isCellEditable(int row, int column) {
             return false;
@@ -98,8 +97,8 @@ public class PanelMember extends JPanel {
             daftarTampil = memberDao.cari(txtCari.getText().trim());
             modelTabel.setRowCount(0);
             for (MemberReguler m : daftarTampil) {
-                modelTabel.addRow(new Object[]{m.getId(), m.getNama(), m.getNoHp(),
-                    m.getJenis(), rupiah.format(m.getSaldo()), m.getPoin()});
+                modelTabel.addRow(new Object[] { m.getId(), m.getNama(), m.getNoHp(),
+                        m.getJenis(), rupiah.format(m.getSaldo()), m.getPoin() });
             }
         } catch (SQLException e) {
             tampilkanError("Gagal memuat data: " + e.getMessage());
@@ -167,8 +166,8 @@ public class PanelMember extends JPanel {
         }
         String input = JOptionPane.showInputDialog(this,
                 "Member: " + m.getNama()
-                + "\nSaldo saat ini: " + rupiah.format(m.getSaldo())
-                + "\nNominal top up (minimal " + rupiah.format(MINIMAL_TOP_UP) + "):",
+                        + "\nSaldo saat ini: " + rupiah.format(m.getSaldo())
+                        + "\nNominal top up (minimal " + rupiah.format(MINIMAL_TOP_UP) + "):",
                 "Top Up Saldo", JOptionPane.QUESTION_MESSAGE);
         if (input == null) {
             return;
@@ -240,4 +239,3 @@ public class PanelMember extends JPanel {
         JOptionPane.showMessageDialog(this, pesan, "Peringatan", JOptionPane.WARNING_MESSAGE);
     }
 }
-
