@@ -14,20 +14,11 @@ public class PaketPagi extends PaketSewa {
         super("Paket Pagi", TARIF, DURASI_JAM);
     }
 
-    public PaketPagi(double tarif) {
-        super("Paket Pagi", tarif, DURASI_JAM);
-    }
-
     @Override
     public double hitungBiaya(int jam) {
         if (jam <= durasiJam) {
             return tarif;
         }
         return tarif + (jam - durasiJam) * SewaPerJam.TARIF;
-    }
-
-    @Override
-    public String getDeskripsi() {
-        return "Paket Pagi 8 Jam (Rp50.000)";
     }
 }

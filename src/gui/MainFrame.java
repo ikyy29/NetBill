@@ -24,10 +24,6 @@ public class MainFrame extends JFrame {
     private final Operator operatorAktif;
     private JTabbedPane tabbedPane;
 
-    public MainFrame() {
-        this(null);
-    }
-
     public MainFrame(Operator operatorAktif) {
         this.operatorAktif = operatorAktif;
         initComponents();
@@ -45,7 +41,7 @@ public class MainFrame extends JFrame {
         PanelUnitPc panelUnitPc = new PanelUnitPc();
         PanelMember panelMember = new PanelMember();
         PanelRiwayat panelRiwayat = new PanelRiwayat();
-        PanelBilling panelBilling = new PanelBilling(panelRiwayat);
+        PanelBilling panelBilling = new PanelBilling(panelRiwayat, operatorAktif);
 
         tabbedPane.addTab("Unit PC", panelUnitPc);
         tabbedPane.addTab("Membership", panelMember);
@@ -57,6 +53,8 @@ public class MainFrame extends JFrame {
                 panelUnitPc.muatData();
             } else if (tabbedPane.getSelectedComponent() == panelMember) {
                 panelMember.muatData();
+            } else if (tabbedPane.getSelectedComponent() == panelBilling) {
+                panelBilling.muatDaftarPc();
             } else if (tabbedPane.getSelectedComponent() == panelRiwayat) {
                 panelRiwayat.muatData();
             }
@@ -116,13 +114,5 @@ public class MainFrame extends JFrame {
                 System.exit(0);
             }
         });
-    }
-
-    public Operator getOperatorAktif() {
-        return operatorAktif;
-    }
-
-    public JTabbedPane getTabbedPane() {
-        return tabbedPane;
     }
 }

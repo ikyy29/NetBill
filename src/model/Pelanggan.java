@@ -2,8 +2,8 @@ package model;
 
 public abstract class Pelanggan {
 
-    private int id;
-    private String nama;
+    private final int id;
+    private final String nama;
 
     protected Pelanggan(int id, String nama) {
         this.id = id;
@@ -11,9 +11,7 @@ public abstract class Pelanggan {
     }
 
     public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
     public String getNama() { return nama; }
-    public void setNama(String nama) { this.nama = nama; }
 
     public abstract String getJenis();
 
@@ -23,10 +21,5 @@ public abstract class Pelanggan {
 
     public double hitungBiayaAkhir(double biaya) {
         return biaya * (1 - getPersenDiskon());
-    }
-
-    @Override
-    public String toString() {
-        return nama + " (" + getJenis() + ")";
     }
 }

@@ -14,20 +14,11 @@ public class PaketMalam extends PaketSewa {
         super("Paket Malam", TARIF, DURASI_JAM);
     }
 
-    public PaketMalam(double tarif) {
-        super("Paket Malam", tarif, DURASI_JAM);
-    }
-
     @Override
     public double hitungBiaya(int jam) {
         if (jam <= durasiJam) {
             return tarif;
         }
         return tarif + (jam - durasiJam) * SewaPerJam.TARIF;
-    }
-
-    @Override
-    public String getDeskripsi() {
-        return "Paket Malam 8 Jam (Rp50.000)";
     }
 }

@@ -5,6 +5,7 @@ import java.awt.*;
 import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.*;
+import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import kontrak.KontrolSesi;
@@ -13,20 +14,15 @@ import thread.BillingTimerThread;
 
 public class PanelBilling extends JPanel {
 
-    private static final double TARIF_PER_JAM = 10000;
-    private static final double TARIF_PAKET_PAGI = 50000;
-    private static final double TARIF_PAKET_MALAM = 50000;
-
     private final TransaksiDao transaksiDao = new TransaksiDao();
     private final MemberDao memberDao = new MemberDao();
+    private final UnitPcDao unitPcDao = new UnitPcDao();
     private final PanelRiwayat panelRiwayat;
+    private final Operator operatorAktif;
     private final NumberFormat rupiah =
             NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"));
 
-    private final JComboBox<String> cmbPc = new JComboBox<>(new String[]{
-        "PC-01", "PC-02", "PC-03", "PC-04", "PC-05",
-        "PC-06", "PC-07", "PC-08", "PC-09", "PC-10"
-    });
+    private final JComboBox<String> cmbPc = new JComboBox<>();
     private final JComboBox<String> cmbPaket = new JComboBox<>(
             new String[]{"Per Jam", "Paket Pagi", "Paket Malam"});
     private final JSpinner spnDurasi = new JSpinner(new SpinnerNumberModel(1, 1, 24, 1));
@@ -54,12 +50,9 @@ public class PanelBilling extends JPanel {
     private final Map<String, BillingTimerThread> sesiAktif = new LinkedHashMap<>();
     private MemberReguler memberTerpilih = null;
 
-    public PanelBilling() {
-        this(null);
-    }
-
-    public PanelBilling(PanelRiwayat panelRiwayat) {
+    public PanelBilling(PanelRiwayat panelRiwayat, Operator operatorAktif) {
         this.panelRiwayat = panelRiwayat;
+        this.operatorAktif = operatorAktif;
 
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -69,6 +62,7 @@ public class PanelBilling extends JPanel {
         add(buatPanelKontrol(), BorderLayout.SOUTH);
 
         tabel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        muatDaftarPc();
         aturKondisiInput();
         hitungEstimasi();
     }
@@ -163,49 +157,37 @@ public class PanelBilling extends JPanel {
         }
     }
 
-    private PaketSewa buatObjekPaket(String jenisPaket, int jam) {
-        if ("Paket Pagi".equals(jenisPaket)) {
-            return new PaketSewa("Paket Pagi", TARIF_PAKET_PAGI, 8) {
-                @Override
-                public double hitungBiaya(int totalJam) {
-                    return totalJam <= 8 ? tarif : tarif + (totalJam - 8) * TARIF_PER_JAM;
+    public void muatDaftarPc() {
+        Object terpilih = cmbPc.getSelectedItem();
+        cmbPc.removeAllItems();
+        try {
+            List<UnitPc> daftar = unitPcDao.getTersedia();
+            for (UnitPc pc : daftar) {
+                if (!sesiAktif.containsKey(pc.getNomorPc())) {
+                    cmbPc.addItem(pc.getNomorPc());
                 }
+            }
+            if (terpilih != null) {
+                cmbPc.setSelectedItem(terpilih);
+            }
+        } catch (SQLException e) {
+            peringatan("Gagal memuat daftar PC tersedia: " + e.getMessage());
+        }
+    }
 
-                @Override
-                public String getDeskripsi() {
-                    return "Paket Pagi 8 Jam";
-                }
-            };
+    private PaketSewa buatObjekPaket(String jenisPaket) {
+        if ("Paket Pagi".equals(jenisPaket)) {
+            return new PaketPagi();
         }
         if ("Paket Malam".equals(jenisPaket)) {
-            return new PaketSewa("Paket Malam", TARIF_PAKET_MALAM, 8) {
-                @Override
-                public double hitungBiaya(int totalJam) {
-                    return totalJam <= 8 ? tarif : tarif + (totalJam - 8) * TARIF_PER_JAM;
-                }
-
-                @Override
-                public String getDeskripsi() {
-                    return "Paket Malam 8 Jam";
-                }
-            };
+            return new PaketMalam();
         }
-        return new PaketSewa("Per Jam", TARIF_PER_JAM, jam) {
-            @Override
-            public double hitungBiaya(int totalJam) {
-                return tarif * totalJam;
-            }
-
-            @Override
-            public String getDeskripsi() {
-                return "Sewa Per Jam";
-            }
-        };
+        return new SewaPerJam();
     }
 
     private void hitungEstimasi() {
         int jam = (Integer) spnDurasi.getValue();
-        PaketSewa paket = buatObjekPaket((String) cmbPaket.getSelectedItem(), jam);
+        PaketSewa paket = buatObjekPaket((String) cmbPaket.getSelectedItem());
         double biaya = paket.hitungBiaya(jam);
 
         if ("Member".equals(cmbTipe.getSelectedItem()) && memberTerpilih != null) {
@@ -242,6 +224,10 @@ public class PanelBilling extends JPanel {
 
     private void mulaiSesi() {
         String nomorPc = (String) cmbPc.getSelectedItem();
+        if (nomorPc == null || nomorPc.isEmpty()) {
+            peringatan("Tidak ada unit PC dengan status 'Tersedia'.");
+            return;
+        }
         if (sesiAktif.containsKey(nomorPc)) {
             peringatan(nomorPc + " sedang digunakan. Pilih PC lain.");
             return;
@@ -273,8 +259,11 @@ public class PanelBilling extends JPanel {
         }
 
         int jam = (Integer) spnDurasi.getValue();
-        PaketSewa paket = buatObjekPaket((String) cmbPaket.getSelectedItem(), jam);
+        PaketSewa paket = buatObjekPaket((String) cmbPaket.getSelectedItem());
         Transaksi transaksi = new Transaksi(nomorPc, paket, pelanggan, jam);
+        if (operatorAktif != null) {
+            transaksi.setIdOperator(operatorAktif.getIdOperator());
+        }
 
         if (pelanggan instanceof MemberReguler) {
             MemberReguler m = (MemberReguler) pelanggan;
@@ -315,6 +304,7 @@ public class PanelBilling extends JPanel {
         // Menjalankan sesi melalui interface KontrolSesi
         KontrolSesi kontrol = thread;
         kontrol.mulaiSesi();
+        muatDaftarPc();
         bersihkanForm();
     }
 
@@ -361,6 +351,7 @@ public class PanelBilling extends JPanel {
     private void selesaikanDanSimpan(Transaksi transaksi, boolean waktuHabis) {
         sesiAktif.remove(transaksi.getNomorPc());
         hapusBarisTabel(transaksi.getNomorPc());
+        muatDaftarPc();
 
         String keterangan = waktuHabis ? "Waktu sewa telah habis." : "Sesi diakhiri operator.";
         try {

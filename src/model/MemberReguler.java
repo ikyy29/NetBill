@@ -16,7 +16,6 @@ public class MemberReguler extends Pelanggan implements TransaksiMember {
     }
 
     public String getNoHp() { return noHp; }
-    public void setNoHp(String noHp) { this.noHp = noHp; }
     public double getSaldo() { return saldo; }
     public int getPoin() { return poin; }
 

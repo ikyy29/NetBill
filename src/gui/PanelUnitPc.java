@@ -178,10 +178,6 @@ public class PanelUnitPc extends JPanel {
         }
     }
 
-    public void refreshData() {
-        muatData();
-    }
-
     private void tambah() {
         if (nomorPcTerpilih != null) {
             peringatan("Mode ubah sedang aktif untuk " + nomorPcTerpilih

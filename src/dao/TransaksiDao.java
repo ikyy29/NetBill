@@ -35,10 +35,8 @@ public class TransaksiDao {
                     }
                 }
 
-                int idOperator = ambilIdOperatorValid(c, t.getIdOperator());
-
                 try (PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-                    ps.setInt(1, idOperator);
+                    ps.setInt(1, t.getIdOperator());
                     if (t.getIdMember() != null) {
                         ps.setInt(2, t.getIdMember());
                     } else {
@@ -102,14 +100,6 @@ public class TransaksiDao {
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             return rs.next() ? rs.getDouble(1) : 0;
-        }
-    }
-
-    private int ambilIdOperatorValid(Connection c, int idDefault) throws SQLException {
-        String sql = "SELECT id_operator FROM operator ORDER BY id_operator LIMIT 1";
-        try (PreparedStatement ps = c.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            return rs.next() ? rs.getInt(1) : idDefault;
         }
     }
 

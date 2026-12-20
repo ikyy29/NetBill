@@ -20,9 +20,6 @@ public class UnitPcDao {
 
     /**
      * Mengambil seluruh data unit PC terurut berdasarkan nomor_pc.
-     *
-     * @return daftar seluruh UnitPc
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
      */
     public List<UnitPc> getAll() throws SQLException {
         String sql = SELECT + " ORDER BY nomor_pc ASC";
@@ -38,20 +35,7 @@ public class UnitPcDao {
     }
 
     /**
-     * Alias dari getAll() untuk kompatibilitas dengan Class Diagram.
-     *
-     * @return daftar seluruh UnitPc
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
-     */
-    public List<UnitPc> getAllUnitPc() throws SQLException {
-        return getAll();
-    }
-
-    /**
      * Mengambil daftar unit PC yang berstatus 'Tersedia', terurut berdasarkan nomor_pc.
-     *
-     * @return daftar UnitPc yang tersedia
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
      */
     public List<UnitPc> getTersedia() throws SQLException {
         String sql = SELECT + " WHERE status = ? ORDER BY nomor_pc ASC";
@@ -69,33 +53,7 @@ public class UnitPcDao {
     }
 
     /**
-     * Mencari satu unit PC berdasarkan nomor_pc (PRIMARY KEY).
-     *
-     * @param nomorPc nomor PC (misalnya "PC-01")
-     * @return objek UnitPc jika ditemukan, atau null jika tidak ada
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
-     */
-    public UnitPc getByNomorPc(String nomorPc) throws SQLException {
-        if (nomorPc == null || nomorPc.trim().isEmpty()) {
-            return null;
-        }
-
-        String sql = SELECT + " WHERE nomor_pc = ?";
-        try (Connection c = DatabaseConnection.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, nomorPc.trim());
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? petakan(rs) : null;
-            }
-        }
-    }
-
-    /**
      * Menambahkan unit PC baru ke tabel unit_pc.
-     *
-     * @param pc objek UnitPc yang akan disimpan
-     * @return true jika berhasil ditambahkan
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
      */
     public boolean insert(UnitPc pc) throws SQLException {
         if (pc == null || pc.getNomorPc() == null || pc.getNomorPc().trim().isEmpty()) {
@@ -120,22 +78,7 @@ public class UnitPcDao {
     }
 
     /**
-     * Alias dari insert(UnitPc) untuk kompatibilitas dengan Class Diagram.
-     *
-     * @param pc objek UnitPc yang akan disimpan
-     * @return true jika berhasil ditambahkan
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
-     */
-    public boolean tambahUnitPc(UnitPc pc) throws SQLException {
-        return insert(pc);
-    }
-
-    /**
      * Memperbarui spesifikasi dan status unit PC berdasarkan nomor_pc.
-     *
-     * @param pc objek UnitPc dengan data terbaru
-     * @return true jika baris ditemukan dan berhasil diperbarui
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
      */
     public boolean update(UnitPc pc) throws SQLException {
         if (pc == null || pc.getNomorPc() == null || pc.getNomorPc().trim().isEmpty()) {
@@ -157,34 +100,7 @@ public class UnitPcDao {
     }
 
     /**
-     * Memperbarui status unit PC ('Tersedia', 'Digunakan', atau 'Maintenance').
-     *
-     * @param nomorPc nomor PC yang akan diubah statusnya
-     * @param status  status baru sesuai ENUM database
-     * @return true jika baris ditemukan dan berhasil diperbarui
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
-     */
-    public boolean updateStatus(String nomorPc, String status) throws SQLException {
-        if (nomorPc == null || nomorPc.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nomor PC tidak boleh kosong.");
-        }
-
-        String statusValid = normalisasiStatus(status);
-        String sql = "UPDATE unit_pc SET status = ? WHERE nomor_pc = ?";
-        try (Connection c = DatabaseConnection.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, statusValid);
-            ps.setString(2, nomorPc.trim());
-            return ps.executeUpdate() == 1;
-        }
-    }
-
-    /**
      * Menghapus unit PC berdasarkan nomor_pc.
-     *
-     * @param nomorPc nomor PC yang akan dihapus
-     * @return true jika baris ditemukan dan berhasil dihapus
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
      */
     public boolean delete(String nomorPc) throws SQLException {
         if (nomorPc == null || nomorPc.trim().isEmpty()) {
@@ -199,22 +115,11 @@ public class UnitPcDao {
         }
     }
 
-    /**
-     * Alias dari delete(String) untuk kompatibilitas dengan Class Diagram.
-     *
-     * @param nomorPc nomor PC yang akan dihapus
-     * @return true jika baris ditemukan dan berhasil dihapus
-     * @throws SQLException jika terjadi kesalahan koneksi/query database
-     */
-    public boolean hapusUnitPc(String nomorPc) throws SQLException {
-        return delete(nomorPc);
-    }
-
     private UnitPc petakan(ResultSet rs) throws SQLException {
-        String nomorPc = rs.getString("nomor_pc");
-        String spesifikasi = rs.getString("spesifikasi");
-        String status = rs.getString("status");
-        return new UnitPc(nomorPc, spesifikasi, status);
+        return new UnitPc(
+                rs.getString("nomor_pc"),
+                rs.getString("spesifikasi"),
+                rs.getString("status"));
     }
 
     private String normalisasiStatus(String status) {

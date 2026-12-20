@@ -35,10 +35,6 @@ public class LoginDialog extends JDialog {
 
     private Operator authenticatedOperator = null;
 
-    public LoginDialog() {
-        this(null);
-    }
-
     public LoginDialog(Frame parent) {
         super(parent, "Login Operator - NetBill", true);
         initComponents(parent);
@@ -141,9 +137,5 @@ public class LoginDialog extends JDialog {
 
     public Operator getAuthenticatedOperator() {
         return authenticatedOperator;
-    }
-
-    public boolean isLoginBerhasil() {
-        return authenticatedOperator != null;
     }
 }

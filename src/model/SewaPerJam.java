@@ -12,20 +12,11 @@ public class SewaPerJam extends PaketSewa {
         super("Per Jam", TARIF, 1);
     }
 
-    public SewaPerJam(int durasiJam) {
-        super("Per Jam", TARIF, Math.max(durasiJam, 1));
-    }
-
     @Override
     public double hitungBiaya(int jam) {
         if (jam <= 0) {
             return 0;
         }
         return tarif * jam;
-    }
-
-    @Override
-    public String getDeskripsi() {
-        return "Sewa Per Jam (Rp10.000/jam)";
     }
 }
