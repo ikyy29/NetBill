@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 public class Transaksi {
 
     private int idTransaksi;
-    private int idOperator = 1;
+    private int idOperator;
     private Integer idMember;
     private String namaPelanggan;
     private String nomorPc;
@@ -49,7 +49,7 @@ public class Transaksi {
     }
 
     // Menghitung total biaya dari PaketSewa dikurangi diskon Pelanggan
-    public void hitungTotalBayar() {
+    private void hitungTotalBayar() {
         if (paketSewa != null && pelanggan != null) {
             double biayaAwal = paketSewa.hitungBiaya(durasiJam);
             this.totalBayar = pelanggan.hitungBiayaAkhir(biayaAwal);

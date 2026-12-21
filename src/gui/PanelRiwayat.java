@@ -23,7 +23,7 @@ public class PanelRiwayat extends JPanel {
     private final JLabel lblTotalPendapatan = new JLabel("Total Pendapatan: Rp0,00");
 
     private final DefaultTableModel modelTabel = new DefaultTableModel(
-            new String[]{"ID", "No. PC", "Pelanggan", "ID Member", "Jenis Paket",
+            new String[]{"ID", "ID Operator", "No. PC", "Pelanggan", "ID Member", "Jenis Paket",
                 "Durasi", "Total Bayar", "Waktu Mulai", "Waktu Selesai"}, 0) {
         @Override
         public boolean isCellEditable(int row, int column) {
@@ -86,6 +86,7 @@ public class PanelRiwayat extends JPanel {
 
                 modelTabel.addRow(new Object[]{
                     t.getIdTransaksi(),
+                    t.getIdOperator(),
                     t.getNomorPc(),
                     t.getNamaPelanggan(),
                     teksMember,

@@ -17,7 +17,7 @@ public class BillingTimerThread extends Thread implements KontrolSesi {
     private final TimerListener listener;
     private int sisaDetik;
     private boolean berjalan = false;
-    private boolean modeDemo = false;
+    private boolean modeDemo;
     private boolean sudahSelesai = false;
 
     public BillingTimerThread(Transaksi transaksi, boolean modeDemo, TimerListener listener) {
@@ -123,7 +123,7 @@ public class BillingTimerThread extends Thread implements KontrolSesi {
         return transaksi;
     }
 
-    public static String formatWaktu(int totalDetik) {
+    private static String formatWaktu(int totalDetik) {
         int jam = totalDetik / 3600;
         int menit = (totalDetik % 3600) / 60;
         int detik = totalDetik % 60;

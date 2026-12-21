@@ -11,7 +11,7 @@ import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import model.MemberReguler;
+import kontrak.TransaksiMember;
 import model.Transaksi;
 
 public class TransaksiDao {
@@ -21,12 +21,18 @@ public class TransaksiDao {
     private final MemberDao memberDao = new MemberDao();
 
     // Menyimpan transaksi selesai sekaligus memotong saldo & menambah poin jika pelanggan adalah member
-    public void simpan(Transaksi t) throws SQLException { String sql = "INSERT INTO transaksi (id_operator, id_member, nama_pelanggan, nomor_pc, " + "jenis_paket, durasi_jam, total_bayar, waktu_mulai, waktu_selesai) " + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    public void simpan(Transaksi t) throws SQLException {
+        String sql = "INSERT INTO transaksi (id_operator, id_member, nama_pelanggan, nomor_pc, "
+                + "jenis_paket, durasi_jam, total_bayar, waktu_mulai, waktu_selesai) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection c = DatabaseConnection.getConnection()) {
             c.setAutoCommit(false);
             try {
-                if (t.getPelanggan() instanceof MemberReguler) {
+                TransaksiMember akunMember = (t.getPelanggan() instanceof TransaksiMember)
+                        ? (TransaksiMember) t.getPelanggan()
+                        : null;
+                if (akunMember != null) {
                     int poin = t.hitungPoinDidapat();
                     boolean cukup = memberDao.potongSaldo(
                             c, t.getPelanggan().getId(), t.getTotalBayar(), poin);
@@ -61,6 +67,9 @@ public class TransaksiDao {
                 }
 
                 c.commit();
+                if (akunMember != null) {
+                    akunMember.potongSaldo(t.getTotalBayar());
+                }
             } catch (SQLException e) {
                 c.rollback();
                 throw e;
