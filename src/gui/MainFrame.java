@@ -15,10 +15,6 @@ import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import model.Operator;
 
-/**
- * Frame utama aplikasi NetBill yang menampung header operator dan tab panel dari seluruh modul.
- * Dikerjakan oleh: Anggota 1
- */
 public class MainFrame extends JFrame {
 
     private final Operator operatorAktif;

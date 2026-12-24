@@ -1,9 +1,5 @@
 package model;
 
-/**
- * Skema sewa PC per jam dengan tarif Rp10.000/jam.
- * Dikerjakan oleh: Anggota 1
- */
 public class SewaPerJam extends PaketSewa {
 
     public static final double TARIF = 10000;

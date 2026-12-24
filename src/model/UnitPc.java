@@ -1,9 +1,5 @@
 package model;
 
-/**
- * Model data unit PC warnet yang dipetakan ke tabel unit_pc.
- * Dikerjakan oleh: Anggota 1
- */
 public class UnitPc {
 
     public static final String STATUS_TERSEDIA = "Tersedia";

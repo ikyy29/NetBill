@@ -23,10 +23,6 @@ import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import model.UnitPc;
 
-/**
- * Panel Swing untuk monitoring status dan pengelolaan CRUD data Unit PC warnet.
- * Dikerjakan oleh: Anggota 1
- */
 public class PanelUnitPc extends JPanel {
 
     private final UnitPcDao unitPcDao = new UnitPcDao();

@@ -4,10 +4,6 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Konfigurasi koneksi JDBC ke database MySQL (Laragon).
- * Dikerjakan oleh: Anggota 1
- */
 public class DatabaseConnection {
 
     private static final String URL = "jdbc:mysql://localhost:3306/warnet_db";
@@ -28,7 +24,8 @@ public class DatabaseConnection {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
-            throw new SQLException("Driver MySQL JDBC tidak ditemukan. Pastikan JAR sudah ditambahkan di folder lib/.", e);
+            throw new SQLException("Driver MySQL JDBC tidak ditemukan. Pastikan JAR sudah ditambahkan di folder lib/.",
+                    e);
         }
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }

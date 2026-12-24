@@ -1,9 +1,5 @@
 package model;
 
-/**
- * Model data operator/petugas warnet (tanpa menyimpan password demi keamanan).
- * Dikerjakan oleh: Anggota 1
- */
 public class Operator {
 
     private final int idOperator;

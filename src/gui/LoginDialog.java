@@ -20,10 +20,6 @@ import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 import model.Operator;
 
-/**
- * Dialog login modal untuk autentikasi operator warnet sebelum membuka MainFrame.
- * Dikerjakan oleh: Anggota 1
- */
 public class LoginDialog extends JDialog {
 
     private final OperatorDao operatorDao = new OperatorDao();
@@ -47,7 +43,6 @@ public class LoginDialog extends JDialog {
         JPanel utama = new JPanel(new BorderLayout(10, 12));
         utama.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
 
-        // Bagian judul
         JPanel header = new JPanel(new GridLayout(2, 1, 0, 2));
         JLabel lblJudul = new JLabel("NetBill - Login Operator");
         lblJudul.setFont(lblJudul.getFont().deriveFont(Font.BOLD, 16f));
@@ -55,7 +50,6 @@ public class LoginDialog extends JDialog {
         header.add(lblJudul);
         header.add(lblSub);
 
-        // Bagian form input
         JPanel isian = new JPanel(new GridLayout(2, 2, 8, 8));
         isian.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createTitledBorder("Autentikasi"),
@@ -65,7 +59,6 @@ public class LoginDialog extends JDialog {
         isian.add(new JLabel("Password"));
         isian.add(txtPassword);
 
-        // Bagian tombol
         JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         panelTombol.add(btnLogin);
         panelTombol.add(btnBatal);

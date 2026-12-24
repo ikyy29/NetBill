@@ -9,18 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 import model.UnitPc;
 
-/**
- * DAO JDBC untuk operasi CRUD data unit PC pada tabel unit_pc.
- * Dikerjakan oleh: Anggota 1
- */
 public class UnitPcDao {
 
     private static final String SELECT =
             "SELECT nomor_pc, spesifikasi, status FROM unit_pc";
 
-    /**
-     * Mengambil seluruh data unit PC terurut berdasarkan nomor_pc.
-     */
     public List<UnitPc> getAll() throws SQLException {
         String sql = SELECT + " ORDER BY nomor_pc ASC";
         try (Connection c = DatabaseConnection.getConnection();
@@ -34,9 +27,6 @@ public class UnitPcDao {
         }
     }
 
-    /**
-     * Mengambil daftar unit PC yang berstatus 'Tersedia', terurut berdasarkan nomor_pc.
-     */
     public List<UnitPc> getTersedia() throws SQLException {
         String sql = SELECT + " WHERE status = ? ORDER BY nomor_pc ASC";
         try (Connection c = DatabaseConnection.getConnection();
@@ -52,9 +42,6 @@ public class UnitPcDao {
         }
     }
 
-    /**
-     * Menambahkan unit PC baru ke tabel unit_pc.
-     */
     public boolean insert(UnitPc pc) throws SQLException {
         if (pc == null || pc.getNomorPc() == null || pc.getNomorPc().trim().isEmpty()) {
             throw new IllegalArgumentException("Nomor PC tidak boleh kosong.");
@@ -77,9 +64,6 @@ public class UnitPcDao {
         }
     }
 
-    /**
-     * Memperbarui spesifikasi dan status unit PC berdasarkan nomor_pc.
-     */
     public boolean update(UnitPc pc) throws SQLException {
         if (pc == null || pc.getNomorPc() == null || pc.getNomorPc().trim().isEmpty()) {
             throw new IllegalArgumentException("Nomor PC tidak boleh kosong.");
@@ -99,9 +83,6 @@ public class UnitPcDao {
         }
     }
 
-    /**
-     * Menghapus unit PC berdasarkan nomor_pc.
-     */
     public boolean delete(String nomorPc) throws SQLException {
         if (nomorPc == null || nomorPc.trim().isEmpty()) {
             throw new IllegalArgumentException("Nomor PC tidak boleh kosong.");
