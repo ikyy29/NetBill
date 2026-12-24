@@ -50,9 +50,7 @@ public class UnitPcDao {
             throw new IllegalArgumentException("Spesifikasi PC tidak boleh kosong.");
         }
 
-        String statusValid = (pc.getStatus() == null || pc.getStatus().trim().isEmpty())
-                ? UnitPc.STATUS_TERSEDIA
-                : normalisasiStatus(pc.getStatus());
+        String statusValid = normalisasiStatus(pc.getStatus());
 
         String sql = "INSERT INTO unit_pc (nomor_pc, spesifikasi, status) VALUES (?, ?, ?)";
         try (Connection c = DatabaseConnection.getConnection();

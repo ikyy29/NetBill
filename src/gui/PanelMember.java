@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import kontrak.TransaksiMember;
 import model.MemberReguler;
 
 public class PanelMember extends JPanel {
@@ -185,9 +186,10 @@ public class PanelMember extends JPanel {
         }
         try {
             memberDao.topUpSaldo(m.getId(), jumlah);
-            MemberReguler terbaru = memberDao.cariById(m.getId());
+            TransaksiMember akunMember = m;
+            akunMember.topUpSaldo(jumlah);
             muatData();
-            info("Top up berhasil. Saldo sekarang: " + rupiah.format(terbaru.getSaldo()));
+            info("Top up berhasil. Saldo sekarang: " + rupiah.format(m.getSaldo()));
         } catch (SQLException e) {
             tampilkanError("Top up gagal: " + e.getMessage());
         }

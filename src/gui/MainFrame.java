@@ -18,7 +18,6 @@ import model.Operator;
 public class MainFrame extends JFrame {
 
     private final Operator operatorAktif;
-    private JTabbedPane tabbedPane;
 
     public MainFrame(Operator operatorAktif) {
         this.operatorAktif = operatorAktif;
@@ -33,7 +32,7 @@ public class MainFrame extends JFrame {
 
         add(buatHeaderBar(), BorderLayout.NORTH);
 
-        tabbedPane = new JTabbedPane();
+        JTabbedPane tabbedPane = new JTabbedPane();
         PanelUnitPc panelUnitPc = new PanelUnitPc();
         PanelMember panelMember = new PanelMember();
         PanelRiwayat panelRiwayat = new PanelRiwayat();
@@ -70,9 +69,8 @@ public class MainFrame extends JFrame {
         JLabel lblAplikasi = new JLabel("NetBill — Sistem Billing Warnet");
         lblAplikasi.setFont(lblAplikasi.getFont().deriveFont(Font.BOLD, 15f));
 
-        String infoOperator = (operatorAktif != null)
-                ? "Operator: " + operatorAktif.getNama() + " (" + operatorAktif.getUsername() + ")"
-                : "Operator: -";
+        String infoOperator = "Operator: " + operatorAktif.getNama()
+                + " (" + operatorAktif.getUsername() + ")";
         JLabel lblOperator = new JLabel(infoOperator);
         lblOperator.setFont(lblOperator.getFont().deriveFont(Font.PLAIN, 13f));
 

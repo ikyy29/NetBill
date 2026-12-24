@@ -1,6 +1,8 @@
 package gui;
 
-import dao.*;
+import dao.MemberDao;
+import dao.TransaksiDao;
+import dao.UnitPcDao;
 import java.awt.*;
 import java.sql.SQLException;
 import java.text.NumberFormat;
@@ -261,9 +263,7 @@ public class PanelBilling extends JPanel {
         int jam = (Integer) spnDurasi.getValue();
         PaketSewa paket = buatObjekPaket((String) cmbPaket.getSelectedItem());
         Transaksi transaksi = new Transaksi(nomorPc, paket, pelanggan, jam);
-        if (operatorAktif != null) {
-            transaksi.setIdOperator(operatorAktif.getIdOperator());
-        }
+        transaksi.setIdOperator(operatorAktif.getIdOperator());
 
         if (pelanggan instanceof MemberReguler) {
             MemberReguler m = (MemberReguler) pelanggan;
